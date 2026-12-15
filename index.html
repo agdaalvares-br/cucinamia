@@ -124,6 +124,39 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
   font-size:10px;color:var(--muted);background:var(--bg3);flex-shrink:0;
 }
 .ftr strong{color:var(--accent-dark)}
+
+/* RESPONSIVO — TABLET */
+@media (max-width:1024px){
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+  .row2{grid-template-columns:1fr}
+  .row3{grid-template-columns:1fr 1fr}
+  .row3 > .card:last-child{grid-column:1 / -1}
+}
+
+/* RESPONSIVO — CELULAR */
+@media (max-width:640px){
+  html,body{height:auto}
+  .hdr{flex-direction:column;align-items:flex-start;gap:10px;padding:14px 16px}
+  .htitle{font-size:22px;letter-spacing:3px}
+  .hmeta{flex-wrap:wrap;gap:6px}
+  .wrap{padding:14px 12px;gap:12px}
+  .kpi-row{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{padding:14px 12px}
+  .kpi-val{font-size:26px}
+  .kpi-val.sm{font-size:15px;padding-top:4px}
+  .kpi-delta{font-size:10px}
+  .kpi-ico{font-size:18px;right:10px;top:10px}
+  .kpi-lbl{padding-right:22px}
+  .row2,.row3{grid-template-columns:1fr;gap:12px}
+  .row3 > .card:last-child{grid-column:auto}
+  .card{height:auto!important;padding:14px 12px}
+  .chart-box{flex:none;height:260px}
+  .t10-list,.mom-list{overflow:visible}
+  .rosca-wrap{flex-direction:column;align-items:stretch}
+  .rosca-box{width:180px;height:180px;margin:0 auto}
+  .rosca-leg{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;overflow:visible}
+  .ftr{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 16px}
+}
 </style>
 </head>
 <body>
@@ -161,7 +194,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
     </div>
     <div class="kpi">
       <div class="kpi-lbl">Top Produto · Nov/26</div>
-      <div class="kpi-val sm">Filet Fettuccine Alfredo</div>
+      <div class="kpi-val sm">Filet com Fettuccine Alfredo Gratinado</div>
       <div class="kpi-delta up">&#9650; R$ 129,8k · +27,3% vs Out/26</div>
       <div class="kpi-ico">🍝</div>
     </div>
@@ -234,34 +267,34 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
 // ======= DADOS =======
 const meses=['Jan/26','Fev/26','Mar/26','Abr/26','Mai/26','Jun/26','Jul/26','Ago/26','Set/26','Out/26','Nov/26'];
 const grupos={
-  'Risotos':      [383715,357434,432324,442443,503600,404100,448200,473900,486901,449878,531814],
-  'Piatti':       [330040,270081,340995,333638,316500,274200,303100,256400,252221,246094,242721],
-  'Esp. Claude':  [219377,200982,247150,230852,237600,183500,219800,190747,190747,171609,192229],
-  'Adega':        [208018,185005,265079,223753,231200,193600,221300,200117,200117,200764,269836],
-  'Para Beliscar':[165479,154259,223077,181811,213800,162700,183600,192553,192553,185954,207454],
-  'Executivo':    [186707,151495,152979,164420,175600,148200,161800,162717,162717,176100,172621],
-  'Antipasti':    [123478,105308,139809,134192,136500,115300,127400,137156,137156,131159,132603],
-  'Cervejas':     [112409, 90830,136809, 99096,131800,100300,117600,123772,123772, 92308,110449],
-  'Bebidas':      [ 66803, 62595, 83877,113316, 98400, 72500, 85300,107571,107571, 66621,108855],
-  'Drinks':       [ 96000, 87695,116825, 93545,108400, 93200,104700,116506,116506,109836,118645],
-  'Eventos':      [ 25619, 38584, 57984,147756, 52900, 60100, 43700, 81168, 81168, 19914,134381],
-  'Dolce':        [ 41507, 36908, 42305, 44895, 46800, 38700, 44800, 40189, 40189, 33894,37731],
-  'Cafe':         [  8255,  8798, 11679,  9931, 11100,  8900, 10100,  9153,  9153,  9783,9765],
+  'Risotos':      [383715,357434,432324,442443,503600,404100,448200,472832,486916,449878,531814],
+  'Piatti':       [330040,270081,340995,333638,316500,274200,303100,257084,252221,246094,242721],
+  'Esp. Claude':  [219377,200982,247150,230852,237600,183500,219800,196408,190747,171609,192229],
+  'Adega':        [208018,185005,265079,223753,231200,193600,221300,239389,228908,200764,269836],
+  'Para Beliscar':[165479,154259,223077,181811,213800,162700,183600,184932,192554,185954,207454],
+  'Executivo':    [186707,151495,152979,164420,175600,148200,161800,165133,162741,176100,172621],
+  'Antipasti':    [123478,105308,139809,134192,136500,115300,127400,146835,137170,131159,132603],
+  'Cervejas':     [112409, 90830,136809, 99096,131800,100300,117600,117757,123776, 92308,110449],
+  'Bebidas':      [ 66803, 62595, 83877,113316, 98400, 72500, 85300,108848,107576, 66621,108855],
+  'Drinks':       [ 96000, 87695,116825, 93545,108400, 93200,104700,111776,116506,109836,118645],
+  'Eventos':      [ 25619, 38584, 57984,147756, 52900, 60100, 43700, 63008, 81168, 19914,134381],
+  'Dolce':        [ 41507, 36908, 42305, 44895, 46800, 38700, 44800, 39840, 40210, 33894,37731],
+  'Café':         [  8255,  8798, 11679,  9931, 11100,  8900, 10100,  9144,  9153,  9783,9765],
 };
 const cores=['#6B8F6B','#A8C5A0','#4A6B4A','#C8A882','#8B6B4A','#D4B896','#7A9E7A','#B8906A','#5A7A5A','#C4A070','#9AB89A','#A07850','#3D6B3D'];
 const top10=[
   {n:'Filet com Fettuccine Alfredo Gratinado',v:129774},
   {n:'Filet au Poivre',v:90945},
-  {n:'Lasanha da Minha Avo Anna',v:66444},
-  {n:'Filet a Parmegiana',v:64092},
+  {n:'Lasanha da Minha Avó Anna',v:66444},
+  {n:'Filet à Parmegiana',v:64092},
   {n:'Filet Gnocchi Trufado',v:57405},
   {n:'Chopp Brahma Caneca',v:52836},
-  {n:'Risotto de Camarao Especial',v:44850},
+  {n:'Risotto de Camarão Especial',v:44850},
   {n:'Aperol Spritz',v:42744},
   {n:'Costela 12 Horas',v:39934},
   {n:'Spaghetti Alla Carbonara',v:39897},
 ];
-const mesAnterior={'Risotos':449878,'Piatti':246094,'Esp. Claude':171609,'Adega':200764,'Para Beliscar':185954,'Executivo':176100,'Antipasti':131159,'Cervejas':92308,'Bebidas':66621,'Drinks':109836,'Eventos':19914,'Dolce':33894,'Cafe':9783};
+const mesAnterior={'Risotos':449878,'Piatti':246094,'Esp. Claude':171609,'Adega':200764,'Para Beliscar':185954,'Executivo':176100,'Antipasti':131159,'Cervejas':92308,'Bebidas':66621,'Drinks':109836,'Eventos':19914,'Dolce':33894,'Café':9783};
 const gNomes=Object.keys(grupos);
 const faturamentoBruto=[2270644,2021571,2593366,2527231,2754157,2138230,2297776,2500663,2525648,2393634,2677194];
 const roscaTot=gNomes.reduce((s,g)=>s+grupos[g][10],0);
