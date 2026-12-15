@@ -177,7 +177,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
   <div class="hmeta">
     <span class="bdg bdg-g">&#9679; Atualizado</span>
     <span class="hperiod">Jan/26 — Nov/26</span>
-    <span class="bdg bdg-b">11 meses · 13 grupos</span>
+    <span class="bdg bdg-b">11 meses · 13 grupos + Outros</span>
   </div>
 </header>
 
@@ -194,7 +194,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
     <div class="kpi">
       <div class="kpi-lbl">Melhor Grupo · Nov/26</div>
       <div class="kpi-val sm">Risotos</div>
-      <div class="kpi-delta up">&#9650; R$ 532k · 23% do total</div>
+      <div class="kpi-delta up">&#9650; R$ 532k · 19,9% do total</div>
       <div class="kpi-ico">🏆</div>
     </div>
     <div class="kpi">
@@ -247,7 +247,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
 
 <footer class="ftr">
   <div><strong>Cucina Mia</strong> · Dashboard de Vendas 2026</div>
-  <div>Jan/2026 – Nov/2026 · 13 grupos · 11 meses</div>
+  <div>Jan/2026 – Nov/2026 · 13 grupos + Outros · 11 meses</div>
 </footer>
 
 <script>
@@ -285,8 +285,10 @@ const grupos={
   'Eventos':      [ 25619, 38584, 57984,147756, 52900, 60100, 43700, 63008, 81168, 19914,134381],
   'Dolce':        [ 41507, 36908, 42305, 44895, 46800, 38700, 44800, 39840, 40210, 33894,37731],
   'Café':         [  8255,  8798, 11679,  9931, 11100,  8900, 10100,  9144,  9153,  9783,9765],
+  // Outros = faturamento total do mês − soma dos 13 grupos acima
+  'Outros':       [303237,271597,342474,307583,489957,282930,226376,387677,396002,499720,408090],
 };
-const cores=['#6B8F6B','#A8C5A0','#4A6B4A','#C8A882','#8B6B4A','#D4B896','#7A9E7A','#B8906A','#5A7A5A','#C4A070','#9AB89A','#A07850','#3D6B3D'];
+const cores=['#6B8F6B','#A8C5A0','#4A6B4A','#C8A882','#8B6B4A','#D4B896','#7A9E7A','#B8906A','#5A7A5A','#C4A070','#9AB89A','#A07850','#3D6B3D','#BFB3A3'];
 const top10=[
   {n:'Filet com Fettuccine Alfredo Gratinado',v:129774},
   {n:'Filet au Poivre',v:90945},
@@ -299,7 +301,7 @@ const top10=[
   {n:'Costela 12 Horas',v:39934},
   {n:'Spaghetti Alla Carbonara',v:39897},
 ];
-const mesAnterior={'Risotos':449878,'Piatti':246094,'Esp. Claude':171609,'Adega':200764,'Para Beliscar':185954,'Executivo':176100,'Antipasti':131159,'Cervejas':92308,'Bebidas':66621,'Drinks':109836,'Eventos':19914,'Dolce':33894,'Café':9783};
+const mesAnterior={'Risotos':449878,'Piatti':246094,'Esp. Claude':171609,'Adega':200764,'Para Beliscar':185954,'Executivo':176100,'Antipasti':131159,'Cervejas':92308,'Bebidas':66621,'Drinks':109836,'Eventos':19914,'Dolce':33894,'Café':9783,'Outros':499720};
 const gNomes=Object.keys(grupos);
 const faturamentoBruto=[2270644,2021571,2593366,2527231,2754157,2138230,2297776,2500663,2525648,2393634,2677194];
 const roscaTot=gNomes.reduce((s,g)=>s+grupos[g][10],0);
@@ -330,7 +332,7 @@ new Chart(document.getElementById('cEv'),{
       legend:{display:false},
       tooltip:{...tt,callbacks:{
         label:c=>` ${c.dataset.label}: R$${(c.raw/1000).toFixed(0)}k`,
-        footer:items=>{if(!celular||!items.length)return '';const i=items[0].dataIndex;const t=gNomes.reduce((s,g)=>s+grupos[g][i],0);return 'Total grupos: R$'+(t/1e6).toFixed(2)+'M';}
+        footer:items=>{if(!celular||!items.length)return '';const i=items[0].dataIndex;const t=gNomes.reduce((s,g)=>s+grupos[g][i],0);return 'Total do mês: R$'+(t/1e6).toFixed(2)+'M';}
       }}
     },
     scales:{
