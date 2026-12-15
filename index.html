@@ -150,12 +150,17 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
   .row2,.row3{grid-template-columns:1fr;gap:12px}
   .row3 > .card:last-child{grid-column:auto}
   .card{height:auto!important;padding:14px 12px}
-  .chart-box{flex:none;height:260px}
+  .chart-box{flex:none;height:300px}
+  .ctitle{gap:8px}
+  .ctitle span{white-space:nowrap}
   .t10-list,.mom-list{overflow:visible}
   .rosca-wrap{flex-direction:column;align-items:stretch}
   .rosca-box{width:180px;height:180px;margin:0 auto}
   .rosca-leg{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;overflow:visible}
   .ftr{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 16px}
+}
+@media (max-width:360px){
+  .kpi-row{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -300,6 +305,7 @@ const faturamentoBruto=[2270644,2021571,2593366,2527231,2754157,2138230,2297776,
 const roscaTot=gNomes.reduce((s,g)=>s+grupos[g][10],0);
 
 // ======= CHART.JS CONFIG =======
+const celular=window.matchMedia('(max-width:640px)').matches;
 const tt={backgroundColor:'#4A6B4A',borderColor:'rgba(0,0,0,0)',titleColor:'#FAF7F2',bodyColor:'#C8E0C0',padding:10,boxPadding:4};
 Chart.defaults.color='#8C7B6B';
 Chart.defaults.borderColor='#D6CBBA';
@@ -319,10 +325,13 @@ new Chart(document.getElementById('cEv'),{
   },
   options:{
     responsive:true,maintainAspectRatio:false,
-    interaction:{mode:'index',intersect:false},
+    interaction:celular?{mode:'nearest',intersect:true}:{mode:'index',intersect:false},
     plugins:{
       legend:{display:false},
-      tooltip:{...tt,callbacks:{label:c=>` ${c.dataset.label}: R$${(c.raw/1000).toFixed(0)}k`}}
+      tooltip:{...tt,callbacks:{
+        label:c=>` ${c.dataset.label}: R$${(c.raw/1000).toFixed(0)}k`,
+        footer:items=>{if(!celular||!items.length)return '';const i=items[0].dataIndex;const t=gNomes.reduce((s,g)=>s+grupos[g][i],0);return 'Total grupos: R$'+(t/1e6).toFixed(2)+'M';}
+      }}
     },
     scales:{
       x:{stacked:true,grid:{display:false},ticks:{font:{size:10}}},
